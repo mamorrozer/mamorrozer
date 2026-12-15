@@ -18,6 +18,7 @@
 | Domain | Repository | Release | Focus |
 |---|---|---|---|
 | **Embedded Linux** | [`edge-gateway-assurance`](https://github.com/mamorrozer/edge-gateway-assurance) | `v0.3.0` | C11 Modbus RTU/TCP runtime, FaultLab, rootless `ext4` audit, A/B OTA sim |
+| **Embedded Linux** | [`edge-ipc-bus`](https://github.com/mamorrozer/edge-ipc-bus) | `v0.1.0` | C++17 `epoll` + `memfd` zero-copy IPC bus & RPC broker, lock-free SHM, orphan recovery |
 | **ARM64 Kernel & OTA** | [`arm64-edge-os-lab`](https://github.com/mamorrozer/arm64-edge-os-lab) | `v0.1.0` | Linux 6.12.27 QEMU `aarch64` GPT A/B OTA rollback, GDB RSP, core dump, `mini-strace` |
 | **Embedded AI (MCP)** | [`embedded-hil-mcp`](https://github.com/mamorrozer/embedded-hil-mcp) | `v0.3.0` | Safe-by-default MCP server (`20` tools, `3` prompts): SVD, HardFault/ELF/SWO, CAN/Modbus |
 | **Diagnostics Workbench** | [`dsh-embedded-hil`](https://github.com/mamorrozer/dsh-embedded-hil) | `v0.1.0` | React/TypeScript workbench wrapping `embedded-hil-mcp` over fail-closed stdio JSON-RPC |
@@ -45,6 +46,15 @@ End-to-end **ARM64 Embedded Linux System Hardening, Real GPT Dual-Slot A/B OTA w
   - **12/12** M1 real QEMU boot & service checks; **5/5** M2 real GPT dual-slot A/B OTA E2E scenarios (`S1` upgrade + commit, `S2` forged-HMAC/bit-flip rejection, `S3` 3 real `reboot -f` cycles + auto-rollback, `S4` `SIGKILL` orphan recovery, `S5` unhardened image rejection)
   - **2/2** Kernel GDB RSP breakpoint & panic experiments (`ksys_sync` unwind + `panic()` `x0` capture), `SIG11` ELF64 core dump symbolization (`5` frames), and `mini-strace` (`ptrace(PTRACE_SYSCALL)`, `38` syscalls / `18` unique)
 - **Boundary**: Verified under `qemu-system-aarch64` (`-machine virt`) virtual GPT disk; physical ARM64 SBC/SoC bring-up, vendor U-Boot SPL, and eMMC/flash power-cut behavior remain outside scope.
+
+### [`edge-ipc-bus`](https://github.com/mamorrozer/edge-ipc-bus) (`v0.1.0`)
+High-performance **C++17** embedded Linux zero-copy IPC bus & unary RPC broker built on `epoll` (`EPOLLET`), `SCM_RIGHTS` `memfd` zero-copy pools, lock-free SHM rings, and `SIGKILL` orphan recovery.
+- **Core Architecture**: Non-blocking `EventLoop` (`eventfd` / `timerfd` / `signalfd` + hashed `TimerWheel`), `SO_PEERCRED`-verified UDS & TCP broker with topic wildcard routing, bounded slow-consumer backpressure (`kDropOldest` / `kDisconnect`), and `/metrics` Prometheus exporter.
+- **Measured Software Evidence** (`evidence/latest/summary.json`, WSL2 Ubuntu 22.04):
+  - **5/5** Release & ASan+UBSan CTest suites + **4/4** TSan (`tsan_safe`) suites passing
+  - **4/4** Multi-process chaos scenarios (`concurrent_storm` 8 workers, `slow_consumer_backpressure`, `sigkill_shm_orphan_and_fd_leak` `11 → 11` open fds / `36` orphans reclaimed, `sigterm_graceful_shutdown` `10.15 ms`)
+  - **1 MiB Benchmark (`memfd_zerocopy` vs `uds_copy`)**: `266,076 MB/s` vs `448.66 MB/s`, `p50` `52.35 µs` vs `263.96 ms`
+- **Boundary**: Verified in WSL2/Linux userspace & GitHub Actions CI (`g++` / `clang++`); physical embedded ARM64 target boards are not tested.
 
 ---
 
@@ -95,6 +105,9 @@ Coverage-guided GCC `trace-pc` + ASan/UBSan fuzzing audit targeting foundational
   - **PR-02 Candidate (High, follow-up to `#1065`)**: `merge_patch()` **heap-use-after-free read** when `patch` is an object subtree of `target` (or `target == patch`), bypassing the non-object guard added in `#1065`.
   - Combined branch verified with **279,539** ASan+UBSan+LSan fuzzer execs (**0** crashes/leaks) alongside **555,921** core parser fuzz execs (**0** crashes).
 - **`stephane/libmodbus`** (`v3.2.0` / `a9b025d122`): `make check` PASS under ASan+UBSan; **478,780** `socketpair` fuzz execs across `reply`, `wire`, and `api` harnesses with **0** memory-safety crashes.
+- **`c-ares/c-ares`** (`065a3da8`, `arestest` **1491/1491** PASS under `RelWithDebInfo` & `ASan+UBSan+LSan`):
+  - **PR-06 (`fix/end-query-oom-leak-strand`)**: Fixed `dnsrec` memory leak and stranded queries on `ARES_ENOMEM` inside `ares_append_requeue_int()` / `end_query()` (`LibraryTest.EndQueryOomDoesNotLeakOrStrand`).
+  - **PR-07 (`fix/timeout-int-overflow`)**: Prevented 32-bit `valint * 1000` overflow in `ares_sysconfig_files.c` and `int` overflow in `epoll_wait()` / `poll()` (`LibraryTest.EnvInitBogusTimeout`).
 
 ---
 
