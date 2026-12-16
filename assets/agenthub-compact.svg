@@ -1,0 +1,22 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 166" width="1440" height="166" role="img" aria-label="AgentHub">
+  <defs>
+    <pattern id="dots" width="22" height="22" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1.1" fill="#426862"/></pattern>
+    <g id="node"><rect x="-28" y="-23" width="56" height="46" rx="8" fill="#163e3b" stroke="#9cc8b4" stroke-width="2.5"/><path d="M-13 -8l8 8-8 8m13 0h13" fill="none" stroke="#f7f5eb" stroke-width="3"/></g>
+  </defs>
+  <rect width="1440" height="166" rx="14" fill="#123c38"/>
+  <rect width="1440" height="166" rx="14" fill="url(#dots)"/>
+  <g transform="translate(89 83)" stroke="#f4c485" stroke-width="4" stroke-linejoin="round" fill="none">
+    <path d="M0-37l33 19v37L0 38l-33-19v-37Z M-33-18L0 1l33-19M0 1v37"/>
+    <circle cy="1" r="5" fill="#f4c485"/>
+  </g>
+  <text x="153" y="107" fill="#fffaf0" font-family="Segoe UI,Arial,sans-serif" font-size="74" font-weight="700" letter-spacing="-3">AgentHub</text>
+  <text x="560" y="97" fill="#c8e6d6" font-family="Microsoft YaHei,PingFang SC,sans-serif" font-size="37">本地多 Agent 工作台</text>
+  <g fill="none" stroke="#a5cdb8" stroke-width="3">
+    <path d="M1035 83H1318M1035 83l50-48h135l50 48M1035 83l50 48h135l50-48"/>
+    <circle cx="1035" cy="83" r="9" fill="#f4c485" stroke="none"/>
+    <path d="M1312 81l10 10 20-22" stroke="#f4c485" stroke-width="5" transform="translate(25 0)"/>
+  </g>
+  <g xmlns:xlink="http://www.w3.org/1999/xlink">
+    <use xlink:href="#node" x="1120" y="35"/><use xlink:href="#node" x="1185" y="83"/><use xlink:href="#node" x="1120" y="131"/>
+  </g>
+</svg>

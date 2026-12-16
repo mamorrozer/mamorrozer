@@ -27,6 +27,8 @@
 
 ### 开发工具
 
-[**AgentHub**](https://github.com/mamorrozer/AgentHub#readme)　我用它给多个 Agent 分配任务，在本机检查代码改动和测试结果。[看一个串口测试示例](https://mamorrozer.github.io/AgentHub/#walkthrough)
+[![AgentHub · 本地多 Agent 工作台](assets/agenthub-compact.svg)](https://github.com/mamorrozer/AgentHub#readme)
 
-[**固件诊断工具**](https://github.com/mamorrozer/embedded-hil-mcp)　结合寄存器定义、ELF 和总线记录排查异常，也做了一个[可视化界面](https://github.com/mamorrozer/dsh-embedded-hil)。
+我用 [AgentHub](https://github.com/mamorrozer/AgentHub#readme) 分配任务，在本机检查代码改动和测试结果。[看一个串口测试示例 →](https://mamorrozer.github.io/AgentHub/#walkthrough)
+
+排查固件异常时，我还做了一个[寄存器与总线诊断工具](https://github.com/mamorrozer/embedded-hil-mcp)，配有[可视化界面](https://github.com/mamorrozer/dsh-embedded-hil)。
