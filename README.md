@@ -10,7 +10,7 @@
 
 [![AgentHub · 本地优先的多 Agent 工作台](assets/agenthub.svg)](https://mamorrozer.github.io/AgentHub/)
 
-### [AgentHub](https://github.com/mamorrozer/AgentHub)　·　我给自己做的多 Agent 工作台
+### [AgentHub](https://github.com/mamorrozer/AgentHub#readme)　·　我给自己做的多 Agent 工作台
 
 让多个 Agent 分工以后，我仍然需要知道谁改了哪些文件、用了多少预算、哪些测试真的跑过。AgentHub 把这些信息放在同一条任务记录里，支持先跑本地检查，再决定是否调用模型。
 
