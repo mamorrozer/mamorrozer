@@ -46,9 +46,9 @@
     <circle cx="796" cy="134" r="3"/><circle cx="799" cy="185" r="3"/>
     <circle cx="1146" cy="139" r="3"/><circle cx="1132" cy="189" r="3"/>
   </g>
-  <text x="74" y="121" fill="#7DD3FC" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="4">FIRMWARE  /  REAL-TIME  /  CONNECTIVITY</text>
+  <text x="74" y="121" fill="#7DD3FC" font-family="Segoe UI, Arial, sans-serif" font-size="15" font-weight="600" letter-spacing="4">MAMORROZER    /    C &amp; C++</text>
   <text x="70" y="178" fill="#F2F8FC" font-family="Segoe UI, Arial, sans-serif" font-size="42" font-weight="700" letter-spacing="1">Embedded Systems</text>
-  <text x="74" y="217" fill="#A9C6D9" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="1.1">STM32F407  ·  MSPM0  ·  ESP32-S3</text>
+  <text x="74" y="217" fill="#A9C6D9" font-family="Segoe UI, Arial, sans-serif" font-size="19" letter-spacing="1.1">Embedded Linux  ·  FreeRTOS  ·  STM32  ·  ESP32-S3</text>
   <path d="M74 246h210" stroke="#38BDF8" stroke-opacity="0.8" stroke-width="2"/>
-  <text x="74" y="276" fill="#7EA4BD" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="2.5">CONTROL  /  RTOS  /  TELEMETRY</text>
+  <text x="74" y="276" fill="#7EA4BD" font-family="Segoe UI, Arial, sans-serif" font-size="14" letter-spacing="2.5">FIRMWARE  /  IPC  /  TELEMETRY</text>
 </svg>
