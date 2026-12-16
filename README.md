@@ -1,78 +1,32 @@
-![mamorrozer · 嵌入式软件开发 · C/C++ · Linux 与 FreeRTOS](assets/profile-banner.svg)
+## 嵌入式软件开发
 
-## 你好，我是 mamorrozer
+我用 C 和 C++ 写单片机固件和 Linux 程序，最近在做串口通信和断线恢复。
 
-我在做嵌入式软件开发，从 STM32 上的传感器采集，到 Linux 网关、进程通信和边缘视觉。我喜欢追问一件事，**设备出错之后，下一步会发生什么？** 这也是我给项目做断连、重启和故障回放实验的原因。
+[![双板遥测示意图，BMP280 和 AHT20 经 I²C 接入 STM32F407，再通过 UART 交给 ESP32-S3 发布到 MQTT](assets/telemetry.svg)](assets/telemetry.svg)
 
-[AgentHub](#agenthub)　·　[系统实验](#systems)　·　[硬件与竞赛](#hardware)　·　[开发工具](#tools)
+**[双板环境遥测](https://github.com/mamorrozer/f407-freertos-esp32-telemetry)**　STM32F407 采集温湿度和气压，ESP32-S3 负责联网。我还写了一个[协议回放程序](https://github.com/mamorrozer/rtos-dual-mcu-sim)，可以在电脑上模拟丢包和重连。
 
-<a id="agenthub"></a>
+**[车载平衡滚球系统](https://github.com/mamorrozer/mspm0-h-contest-showcase)**　2026 年全国大学生电子设计竞赛，广东赛区三等奖。我参与了循迹底盘、视觉和摆杆的软件集成。在 [K230](https://github.com/mamorrozer/k230-steel-ball-vision) 上，352 × 192 的模型在本地显示测试中跑到了约 28 FPS。
 
-[![AgentHub · 本地优先的多 Agent 工作台](assets/agenthub.svg)](https://mamorrozer.github.io/AgentHub/)
+### Linux 与边缘计算
 
-### [AgentHub](https://github.com/mamorrozer/AgentHub#readme)　·　我给自己做的多 Agent 工作台
+- [Modbus 网关](https://github.com/mamorrozer/edge-gateway-assurance)　在 TCP 和伪终端上分别模拟 14 种故障，检查网关能否继续轮询。
+- [ARM64 系统实验](https://github.com/mamorrozer/arm64-edge-os-lab)　在 QEMU 里测试双分区升级和启动失败后的自动回滚。
+- [C++ 进程通信](https://github.com/mamorrozer/edge-ipc-bus)　测试订阅者跟不上时的消息处理，以及进程退出后的共享内存回收。
+- [RTSP 边缘视觉](https://github.com/mamorrozer/edge-vision-rtsp-cpp)　把钢球检测接到视频流上，在 x86 主机上对比 FP32 和 INT8 推理。
 
-让多个 Agent 分工以后，我仍然需要知道谁改了哪些文件、用了多少预算、哪些测试真的跑过。AgentHub 把这些信息放在同一条任务记录里，支持先跑本地检查，再决定是否调用模型。
+<details>
+<summary>查看这四个项目的实验记录</summary>
 
-**Windows**　/　**Python**　/　**MCP**　　[交互示例 ↗](https://mamorrozer.github.io/AgentHub/#walkthrough)　·　[4K 架构图](https://github.com/mamorrozer/AgentHub/blob/main/docs/assets/agenthub-architecture.png)　·　[开发进度](https://github.com/mamorrozer/AgentHub/blob/main/docs/AGENTHUB_CAPABILITIES.md)
+- [Modbus](https://github.com/mamorrozer/edge-gateway-assurance/blob/main/evidence/latest/summary.json)　WSL2 下 TCP 和伪终端各通过 14 项故障测试。
+- [ARM64](https://github.com/mamorrozer/arm64-edge-os-lab/blob/main/evidence/latest/summary.json)　QEMU 中通过 12 项启动检查和 5 项升级测试。
+- [IPC](https://github.com/mamorrozer/edge-ipc-bus/blob/main/evidence/latest/summary.json)　进程被终止后回收了 36 个共享内存对象，打开的文件描述符数量回到 11。
+- [RTSP](https://github.com/mamorrozer/edge-vision-rtsp-cpp/blob/main/evidence/latest/summary.json)　WSL2 x86-64 单线程推理，FP32 为 55.38 FPS，INT8 为 112.15 FPS。
 
-<a id="systems"></a>
+</details>
 
-## 系统实验　·　Selected work
+### 开发工具
 
-<table>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/mamorrozer/edge-gateway-assurance"><img width="100%" src="assets/case-0.svg" alt="edge-gateway-assurance"></a>
-<p><strong>网关遇到异常帧，会恢复吗？</strong></p>
-<p>在 WSL2 用 TCP 和伪终端分别注入 14 种故障。两组用例均通过，并检查了数据回放结果。</p>
-<a href="https://github.com/mamorrozer/edge-gateway-assurance">项目源码</a> · <a href="https://github.com/mamorrozer/edge-gateway-assurance/blob/main/evidence/latest/summary.json">实验记录 ↗</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/mamorrozer/arm64-edge-os-lab"><img width="100%" src="assets/case-1.svg" alt="arm64-edge-os-lab"></a>
-<p><strong>升级失败，能回到旧系统吗？</strong></p>
-<p>在 QEMU 里启动 ARM64 Linux，测试双分区切换与回滚。12 项启动检查、5 项 OTA 场景通过。</p>
-<a href="https://github.com/mamorrozer/arm64-edge-os-lab">项目源码</a> · <a href="https://github.com/mamorrozer/arm64-edge-os-lab/blob/main/evidence/latest/summary.json">实验记录 ↗</a>
-</td>
-</tr>
-<tr>
-<td width="50%" valign="top">
-<a href="https://github.com/mamorrozer/edge-ipc-bus"><img width="100%" src="assets/case-2.svg" alt="edge-ipc-bus"></a>
-<p><strong>进程突然退出，谁回收资源？</strong></p>
-<p>共享内存总线在进程被终止后回收了 36 个遗留对象。实验前后打开的文件描述符均为 11 个。</p>
-<a href="https://github.com/mamorrozer/edge-ipc-bus">项目源码</a> · <a href="https://github.com/mamorrozer/edge-ipc-bus/blob/main/evidence/latest/summary.json">实验记录 ↗</a>
-</td>
-<td width="50%" valign="top">
-<a href="https://github.com/mamorrozer/edge-vision-rtsp-cpp"><img width="100%" src="assets/case-3.svg" alt="edge-vision-rtsp-cpp"></a>
-<p><strong>量化后，推理能快多少？</strong></p>
-<p>WSL2 x86-64 单线程，各测 200 次。FP32 推理为 55.38 FPS，INT8 为 112.15 FPS。</p>
-<a href="https://github.com/mamorrozer/edge-vision-rtsp-cpp">项目源码</a> · <a href="https://github.com/mamorrozer/edge-vision-rtsp-cpp/blob/main/evidence/latest/summary.json">实验记录 ↗</a>
-</td>
-</tr>
-</table>
+[**AgentHub**](https://github.com/mamorrozer/AgentHub#readme)　我用它给多个 Agent 分配任务，在本机检查代码改动和测试结果。[看一个串口测试示例](https://mamorrozer.github.io/AgentHub/#walkthrough)
 
-<sub>数据取自各仓库 2026 年 12 月的实验记录。主机和 QEMU 上的结果只对应各自的测试环境。</sub>
-
-<a id="hardware"></a>
-
-## 硬件与竞赛　·　From sensor to control
-
-**[STM32F407 × ESP32-S3](https://github.com/mamorrozer/f407-freertos-esp32-telemetry)　双板遥测**
-
-从采样到上报，STM32 负责传感器和本地显示，ESP32-S3 负责联网。两端用带校验的串口帧传递数据。
-
-[![双板遥测架构](https://raw.githubusercontent.com/mamorrozer/f407-freertos-esp32-telemetry/main/docs/assets/architecture.svg)](https://github.com/mamorrozer/f407-freertos-esp32-telemetry)
-
-- **[MSPM0 电赛项目](https://github.com/mamorrozer/mspm0-h-contest-showcase)**　2026 年广东省三等奖团队项目。八路循迹、视觉协同与停车控制。[查看控制架构](https://github.com/mamorrozer/mspm0-h-contest-showcase/blob/main/assets/architecture.svg)
-- **[K230 视觉](https://github.com/mamorrozer/k230-steel-ball-vision)**　在 CanMV 上部署钢球检测模型，比较固定输入尺寸，把检测坐标交给控制端。
-- **[双 MCU 仿真](https://github.com/mamorrozer/rtos-dual-mcu-sim)**　用 C11 共享协议和本地 MQTT 服务重放通信过程，检查丢包与重连。
-
-<a id="tools"></a>
-
-## 开发工具　·　Debugging
-
-[**Embedded HIL MCP**](https://github.com/mamorrozer/embedded-hil-mcp) 读取寄存器定义，结合 ELF、链接映射和总线记录分析固件故障。[**DSH Embedded HIL**](https://github.com/mamorrozer/dsh-embedded-hil) 把这些诊断结果放进可视化工作台，方便对照异常现场。
-
----
-
-[全部仓库 ↗](https://github.com/mamorrozer?tab=repositories)　·　[English engineering notes](https://github.com/mamorrozer/mamorrozer/blob/36e73467e87236f795c895bf25199b315a8ba6a8/README.md)
+[**固件诊断工具**](https://github.com/mamorrozer/embedded-hil-mcp)　结合寄存器定义、ELF 和总线记录排查异常，也做了一个[可视化界面](https://github.com/mamorrozer/dsh-embedded-hil)。
