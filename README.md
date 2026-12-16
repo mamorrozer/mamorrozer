@@ -2,9 +2,7 @@
 
 我用 **C / C++** 做嵌入式开发。电赛里，我负责让循迹底盘、视觉板和步进摆杆协同工作。现在我也在 Linux 上做设备通信、进程间传输和系统升级。
 
-**[车载控制](#control)　 /　 [双板遥测](#rtos)　 /　 [Linux 与边缘视觉](#linux)　 /　 [AgentHub](#agenthub)**
-
-<a id="control"></a>
+**[车载控制](https://github.com/mamorrozer/mspm0-h-contest-showcase#readme) · [双板遥测](https://github.com/mamorrozer/f407-freertos-esp32-telemetry#readme) · [ARM64 Linux](https://github.com/mamorrozer/arm64-edge-os-lab#readme) · [边缘视觉](https://github.com/mamorrozer/edge-vision-rtsp-cpp#readme) · [AgentHub](https://github.com/mamorrozer/AgentHub#readme)**
 
 ## 车载平衡滚球系统
 
@@ -14,8 +12,6 @@
 
 视觉部分最关键的选择是输入尺寸。[K230 板端测试](https://github.com/mamorrozer/k230-steel-ball-vision)中，352 × 192 模型带本地显示约 **28 FPS**，512 × 288 约 **20 FPS**。前者优先供控制端联调，后者用于核对识别细节。检测框还要投影到管轴上，才能得到控制端需要的位置和速度。
 
-<a id="rtos"></a>
-
 ## 双 MCU 环境遥测
 
 [![从 BMP280 和 AHT20，经 STM32F407、ESP32-S3 到 MQTT 的遥测链路](assets/telemetry.svg)](https://github.com/mamorrozer/f407-freertos-esp32-telemetry)
@@ -23,8 +19,6 @@
 **[STM32F407 × ESP32-S3](https://github.com/mamorrozer/f407-freertos-esp32-telemetry)**　F407 周期采集温度、湿度和气压。FreeRTOS 队列把同一份读数分给 TFT 和串口任务，ESP32-S3 解析带 CRC 的串口帧，再通过 Wi-Fi 上报 MQTT。采集与联网分开，调试时可以沿着数据流逐段定位问题。
 
 **[协议回放与故障注入](https://github.com/mamorrozer/rtos-dual-mcu-sim)**　协议核心是一个不依赖动态内存分配的 C11 库，负责编解码、序号跟踪和回放。三节点仿真接入本地 MQTT 服务，覆盖重复确认、乱序确认和补发途中断线等场景。主机端协议核心的行覆盖率为 **86.82%**。
-
-<a id="linux"></a>
 
 ## Embedded Linux 与边缘视觉
 
@@ -39,8 +33,6 @@
 **[C++17 进程通信总线](https://github.com/mamorrozer/edge-ipc-bus)**　用 epoll 管理事件，通过 memfd 共享数据。在同一台 WSL2 主机上连续发送 1,000 条 4 KiB 消息，共享内存路径的吞吐量约为 UDS 拷贝路径的 **2.62 倍**。在进程突然退出的实验中，系统回收了 36 个遗留对象，打开的文件描述符回到原来的 11 个。[基准与恢复实验](https://github.com/mamorrozer/edge-ipc-bus/blob/da501cfac4922366c6a94269397ef908e0306f6a/evidence/latest/summary.json)
 
 **[C++ 边缘视觉流水线](https://github.com/mamorrozer/edge-vision-rtsp-cpp)**　用 FFmpeg 拉取 RTSP 视频，把解码、推理和推流分到不同线程。钢球检测模型在 WSL2 x86-64 上单线程各跑 200 次，INT8 推理吞吐量约为 FP32 的 **2.03 倍**。图中数字只对应模型推理，K230 实测帧率见上方电赛项目。[量化与回环记录](https://github.com/mamorrozer/edge-vision-rtsp-cpp/blob/b7474e959331e342ee86e7dfebb539cf50ff4f49/evidence/latest/summary.json)
-
-<a id="agenthub"></a>
 
 ## 工程工具
 
