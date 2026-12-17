@@ -36,12 +36,12 @@
 
 ## 工程工具
 
-[![AgentHub · 本地多 Agent 工作台](assets/agenthub-compact.svg)](https://github.com/mamorrozer/AgentHub#readme)
+[![AgentHub · 点击封面进入项目仓库](assets/agenthub-cover.svg)](https://github.com/mamorrozer/AgentHub#readme)
 
 **[AgentHub](https://github.com/mamorrozer/AgentHub#readme)** 是我基于 Python 和 MCP 搭建的多 Agent 开发工作台。主控拆分需求，Worker 按约定的文件范围执行，本机负责检查改动、复跑测试和记录产物。遇到长任务，可以按任务编号查看状态、收回结果或安排返工。
 
 以串口回归测试为例，我可以把固件设为只读，只允许补充测试，再分别回放正常帧和截断帧。能交给本地编译器和测试程序完成的检查，先在本机跑，模型调用和预算单独记录。
 
-[交互示例](https://mamorrozer.github.io/AgentHub/#walkthrough)　·　[架构与能力](https://github.com/mamorrozer/AgentHub/blob/main/docs/AGENTHUB_CAPABILITIES.md)　·　[任务工作台](https://github.com/mamorrozer/AgentHub/blob/main/docs/assets/agenthub-workbench.jpg)
+[项目主页 ↗](https://mamorrozer.github.io/AgentHub/)　·　[交互示例](https://mamorrozer.github.io/AgentHub/#walkthrough)　·　[架构与能力](https://github.com/mamorrozer/AgentHub/blob/main/docs/AGENTHUB_CAPABILITIES.md)　·　[任务工作台](https://github.com/mamorrozer/AgentHub/blob/main/docs/assets/agenthub-workbench.jpg)
 
 **[Embedded HIL MCP](https://github.com/mamorrozer/embedded-hil-mcp)　/　[可视化诊断台](https://github.com/mamorrozer/dsh-embedded-hil)**　把 Cortex-M 异常寄存器、芯片 SVD 和 ELF 调试信息放在一起分析。从一次 HardFault 的故障地址，可以追到对应的外设寄存器，再对照链接映射和总线时间线排查。当前以离线样例与回环验证为主。
